@@ -1,12 +1,16 @@
-/*Q62: Reverse an array without taking extra space.
+/*Q64: Find the digit that occurs the most times in an integer number.
 
 
 Sample Test Cases:
 Input 1:
-4
-1 2 3 4
+112233
 Output 1:
-4 3 2 1
+1
+
+Input 2:
+887799
+Output 2:
+7
 
 */
 
@@ -14,26 +18,30 @@ Output 1:
 
 int main()
 {
-    int a[100], n, i, temp;
+    int n, digit, i;
+    int count[10] = {0};
 
     scanf("%d", &n);
 
-    for(i = 0; i < n; i++)
+    while(n > 0)
     {
-        scanf("%d", &a[i]);
+        digit = n % 10;
+        count[digit]++;
+        n = n / 10;
     }
 
-    for(i = 0; i < n / 2; i++)
+    int max = 0, ans = 0;
+
+    for(i = 0; i < 10; i++)
     {
-        temp = a[i];
-        a[i] = a[n - 1 - i];
-        a[n - 1 - i] = temp;
+        if(count[i] > max)
+        {
+            max = count[i];
+            ans = i;
+        }
     }
 
-    for(i = 0; i < n; i++)
-    {
-        printf("%d ", a[i]);
-    }
+    printf("%d", ans);
 
     return 0;
 }
